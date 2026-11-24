@@ -39,6 +39,13 @@
       ]
     },
     {
+      "description": "WizOS apk repository (apk add pins in Dockerfiles built on WizOS images), needs the os.wiz.io hostRule below",
+      "matchDatasources": ["apk"],
+      "registryUrls": [
+        "https://os.wiz.io?branch=edge&components=main,community,extra&arch=x86_64"
+      ]
+    },
+    {
       "description": "Match the min-release-age=5 enforced by npm",
       "internalChecksFilter": "strict",
       "matchDatasources": ["npm"],
@@ -120,6 +127,11 @@
     {
       "matchHost": "https://public-pull.nexus3.linkurious.net",
       "token": "{{ secrets.mend_nexus_public_pull }}",
+      "authType": "Basic"
+    },
+    {
+      "matchHost": "https://os.wiz.io",
+      "token": "{{ secrets.mend_wizos_ro }}",
       "authType": "Basic"
     }
   ]
