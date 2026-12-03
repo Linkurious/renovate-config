@@ -2,6 +2,12 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "packageRules": [
     {
+      "description": "Internal Helm charts from Nexus: no sourceUrl is resolved from the Nexus index, so point Renovate at the source repo to get changelogs",
+      "matchDatasources": ["helm"],
+      "matchPackageNames": ["kube-prometheus-stack-internal", "traefik-internal"],
+      "sourceUrl": "https://github.com/Linkurious/k8s-dev"
+    },
+    {
       "matchPackagePatterns": ["(^|\\/)traefik$"],
       "matchDatasources": ["docker"],
       "sourceUrl": "https://github.com/containous/traefik"
